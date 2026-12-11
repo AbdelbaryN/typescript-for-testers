@@ -21,7 +21,12 @@ export {};
 // Wireless Mouse | 349.99 EGP | In stock: true | Coupon: null
 
 // اكتب الحل هنا
+const product =  'WirelessMouse' ;      
+let price   = 349.99;                     
+let instock = true ;                     
+let coupon  = null ;                     
 
+console.log (`ProductName: ${product} |Price: ${price} | Instock: ${instock} | Coupon: ${coupon}`);
 
 // ---------------------------------------------------------------------
 // تمرين 2: توقّع الناتج (Strings)
@@ -36,12 +41,12 @@ const message = '  Login Successful!  ';
 // console.log(message.replace('Login', 'Logout'));
 
 // إجاباتك:
-// 1.
-// 2.
-// 3.
-// 4.
-// 5.
-// 6.
+// 1.22
+// 2.17
+// 3.true
+// 4.true
+// 5.LOGIN SUCCESSFULL
+// 6. log out Successfull
 
 
 // ---------------------------------------------------------------------
@@ -56,13 +61,13 @@ const message = '  Login Successful!  ';
 // console.log(100 + 50 * 2);
 
 // إجاباتك:
-// 1.
-// 2.
-// 3.
-// 4.
-// 5.
-// 6.
-// 7.
+// 1.105
+// 2.15
+// 3.15
+// 4.NaN
+// 5.1
+// 6.16
+// 7.200
 
 
 // ---------------------------------------------------------------------
@@ -71,12 +76,19 @@ const message = '  Login Successful!  ';
 // الكود ده فيه 4 أخطاء TypeScript. شيل الـ comment، شوف الخط الأحمر،
 // وصلّح كل سطر من غير ما تمسحه. واكتب جنب كل سطر سبب الغلط.
 
-// let retryCount: number = '3';
-// const baseUrl = 'https://staging.shop.com';
-// baseUrl = 'https://shop.com';
-// let username: string = null;
-// let browser: 'chromium' | 'firefox' | 'webkit' = 'chrome';
 
+
+let retryCount1 : number|string  = '3' ;    // let retryCount: number = '3';
+
+let shop ;   // const baseUrl = 'https://staging.shop.com';
+const baseUrl = 'https://staging.shop.com';
+let main= `https://${shop}.com`; // baseUrl = 'https://shop.com';
+
+let username: null|string = null;  // let username: string = null;
+
+type browser = 'chromium' | 'firefox' | 'webkit' ;   // let browser: 'chromium' | 'firefox' | 'webkit' = 'chrome';
+ let browser ='chromium';
+ 
 
 // ---------------------------------------------------------------------
 // تمرين 5: Type Alias
@@ -86,7 +98,10 @@ const message = '  Login Successful!  ';
 // 3. جرّب تديله قيمة 'PATCH' وشوف TypeScript هتقول إيه، وبعدين رجّعها POST
 
 // اكتب الحل هنا
-
+type HttpMethod = 'Get' | 'Post'|'Put' |'Delete';
+let RequstMethod :HttpMethod= 'Post';
+RequstMethod='Patch'; Error: Type '"Patch"' is not assignable to type 'HttpMethod'.
+  RequstMethod='Post';
 
 // ---------------------------------------------------------------------
 // تمرين 6: توقّع الناتج (Comparison و Logical)
@@ -104,13 +119,13 @@ const isAdmin: boolean = false;
 // console.log(!(isLoggedIn && isAdmin));
 
 // إجاباتك:
-// 1.
-// 2.
-// 3.
-// 4.
-// 5.
-// 6.
-// 7.
+// 1.true
+// 2.false
+// 3.true
+// 4.false
+// 5.true
+// 6.true
+// 7.true
 
 
 // ---------------------------------------------------------------------
