@@ -24,3 +24,42 @@ if(statusCode >= 200 && statusCode <= 300){
 }else{
     console.log('unexpected status');
 }
+
+//nested if
+
+const isLoggedIn = true;
+const role = 'admin';
+
+if(isLoggedIn){
+    if(role === 'admin'){
+        console.log('hello admin');
+    }
+}
+
+if(isLoggedIn && role === 'admin'){
+    console.log('hello admin');
+}
+
+
+// Switch
+
+const env: string = 'dev';
+let baseUrl;
+
+switch(env){
+    case 'dev':
+        baseUrl = 'http://localhost:3000';
+        break;
+    case 'staging':
+        baseUrl = 'http://staging.myshop.com';
+        break;
+    case 'prod':
+        baseUrl = 'https://myshop.com';
+        break;
+    default:
+        console.log('UnKnown env');
+}
+
+console.log(baseUrl);
+
+
