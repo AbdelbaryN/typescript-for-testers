@@ -21,7 +21,12 @@ export {};
 // Wireless Mouse | 349.99 EGP | In stock: true | Coupon: null
 
 // اكتب الحل هنا
+const product =  'WirelessMouse' ;      
+let price   = 349.99;                     
+let instock = true ;                     
+let coupon  = null ;                     
 
+console.log (`ProductName: ${product} |Price: ${price} | Instock: ${instock} | Coupon: ${coupon}`);
 
 // ---------------------------------------------------------------------
 // تمرين 2: توقّع الناتج (Strings)
@@ -36,12 +41,12 @@ const message = '  Login Successful!  ';
 // console.log(message.replace('Login', 'Logout'));
 
 // إجاباتك:
-// 1.
-// 2.
-// 3.
-// 4.
-// 5.
-// 6.
+// 1.22
+// 2.17
+// 3.true
+// 4.true
+// 5.LOGIN SUCCESSFULL
+// 6. log out Successfull
 
 
 // ---------------------------------------------------------------------
@@ -56,13 +61,13 @@ const message = '  Login Successful!  ';
 // console.log(100 + 50 * 2);
 
 // إجاباتك:
-// 1.
-// 2.
-// 3.
-// 4.
-// 5.
-// 6.
-// 7.
+// 1.105
+// 2.15
+// 3.15
+// 4.NaN
+// 5.1
+// 6.16
+// 7.200
 
 
 // ---------------------------------------------------------------------
@@ -71,12 +76,19 @@ const message = '  Login Successful!  ';
 // الكود ده فيه 4 أخطاء TypeScript. شيل الـ comment، شوف الخط الأحمر،
 // وصلّح كل سطر من غير ما تمسحه. واكتب جنب كل سطر سبب الغلط.
 
-// let retryCount: number = '3';
-// const baseUrl = 'https://staging.shop.com';
-// baseUrl = 'https://shop.com';
-// let username: string = null;
-// let browser: 'chromium' | 'firefox' | 'webkit' = 'chrome';
 
+
+let retryCount1 : number|string  = '3' ;    // let retryCount: number = '3';
+
+let shop ;   // const baseUrl = 'https://staging.shop.com';
+const baseUrl = 'https://staging.shop.com';
+let main= `https://${shop}.com`; // baseUrl = 'https://shop.com';
+
+let username: null|string = null;  // let username: string = null;
+
+type browser = 'chromium' | 'firefox' | 'webkit' ;   // let browser: 'chromium' | 'firefox' | 'webkit' = 'chrome';
+ let browser ='chromium';
+ 
 
 // ---------------------------------------------------------------------
 // تمرين 5: Type Alias
@@ -86,7 +98,10 @@ const message = '  Login Successful!  ';
 // 3. جرّب تديله قيمة 'PATCH' وشوف TypeScript هتقول إيه، وبعدين رجّعها POST
 
 // اكتب الحل هنا
-
+type HttpMethod = 'Get' | 'Post'|'Put' |'Delete';
+let RequstMethod :HttpMethod= 'Post';
+RequstMethod='Patch'; Error: Type '"Patch"' is not assignable to type 'HttpMethod'.
+  RequstMethod='Post';
 
 // ---------------------------------------------------------------------
 // تمرين 6: توقّع الناتج (Comparison و Logical)
@@ -104,13 +119,13 @@ const isAdmin: boolean = false;
 // console.log(!(isLoggedIn && isAdmin));
 
 // إجاباتك:
-// 1.
-// 2.
-// 3.
-// 4.
-// 5.
-// 6.
-// 7.
+// 1.true
+// 2.false
+// 3.true
+// 4.false
+// 5.true
+// 6.true
+// 7.true
 
 
 // ---------------------------------------------------------------------
@@ -129,6 +144,23 @@ const isAdmin: boolean = false;
 // 7. اطبع الـ VAT لوحده.. شايف حاجة غريبة؟ (فاكر 0.1 + 0.2؟)
 
 // اكتب الحل هنا
+let ItemPrice1= 180 ;
+let ItemPrice2=95 ;
+let qunatity1=2 ;
+let qunatity2=3;
+const subtotal=((ItemPrice1 * qunatity1)+(ItemPrice2*qunatity2));   
+const vat  = subtotal* 0.14 
+const shipping = 50 ;
+const total= subtotal+vat
+console.log (subtotal);
+ console.log(vat.toFixed(2));
+if (subtotal>500){
+    console.log('you total price: '+total );
+}
+ else if (subtotal<=500){
+console.log('the total price: ' +(total+vat ));
+}
+console.log(`subtotal: ${subtotal} |vat: ${vat.toFixed(2)} |shipping: ${shipping}| total: ${total}`);
 
 
 // ---------------------------------------------------------------------
@@ -140,7 +172,13 @@ const isAdmin: boolean = false;
 // جرّب الكود على: 'Abc123' و 'Abc12345' و 'MySecurePass1'
 
 // اكتب الحل هنا
-
+const passwordlength =8 ;
+if (passwordlength>=8){
+    console.log('Password length is OK');
+} 
+else {
+    console.log ('Password is too short');
+}
 
 // ---------------------------------------------------------------------
 // تمرين 9: else if - تصنيف الـ Status Code
@@ -154,7 +192,20 @@ const isAdmin: boolean = false;
 // جرّبه على: 200 و 301 و 404 و 503 و 99
 
 // اكتب الحل هنا
+let status_code=5000
 
+if ( (status_code >=200 && status_code <=299))
+    {console.log('success')}
+else if (status_code>=300 && status_code<=399){
+console.log('redirect');
+}
+else if (status_code>=400 && status_code<=499){
+console.log('client error')
+}
+else if (status_code>=500 && status_code<=599){
+    console.log('server error')
+}
+else(console.log('unknown status'));
 
 // ---------------------------------------------------------------------
 // تمرين 10: else if - سرعة الـ API
@@ -167,7 +218,17 @@ const isAdmin: boolean = false;
 // جرّبه على: 120 و 500 و 1999 و 2000 و 7000
 
 // اكتب الحل هنا
-
+const responsetime1=120;
+if(responsetime1<500){
+    console.log('fast')
+}
+else if (responsetime1>=500 && responsetime1<2000){
+    console.log('acceptable')
+}
+else if (responsetime1>=2000 && responsetime1<5000){
+    console.log('slow - "report it"')
+}
+else(console.log ('timeout'));
 
 // ---------------------------------------------------------------------
 // تمرين 11: لاقي الـ bug
