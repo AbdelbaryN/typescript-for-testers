@@ -144,6 +144,23 @@ const isAdmin: boolean = false;
 // 7. اطبع الـ VAT لوحده.. شايف حاجة غريبة؟ (فاكر 0.1 + 0.2؟)
 
 // اكتب الحل هنا
+let ItemPrice1= 180 ;
+let ItemPrice2=95 ;
+let qunatity1=2 ;
+let qunatity2=3;
+const subtotal=((ItemPrice1 * qunatity1)+(ItemPrice2*qunatity2));   
+const vat  = subtotal* 0.14 
+const shipping = 50 ;
+const total= subtotal+vat
+console.log (subtotal);
+ console.log(vat.toFixed(2));
+if (subtotal>500){
+    console.log('you total price: '+total );
+}
+ else if (subtotal<=500){
+console.log('the total price: ' +(total+vat ));
+}
+console.log(`subtotal: ${subtotal} |vat: ${vat.toFixed(2)} |shipping: ${shipping}| total: ${total}`);
 
 
 // ---------------------------------------------------------------------
@@ -155,7 +172,13 @@ const isAdmin: boolean = false;
 // جرّب الكود على: 'Abc123' و 'Abc12345' و 'MySecurePass1'
 
 // اكتب الحل هنا
-
+const passwordlength =8 ;
+if (passwordlength>=8){
+    console.log('Password length is OK');
+} 
+else {
+    console.log ('Password is too short');
+}
 
 // ---------------------------------------------------------------------
 // تمرين 9: else if - تصنيف الـ Status Code
@@ -169,7 +192,20 @@ const isAdmin: boolean = false;
 // جرّبه على: 200 و 301 و 404 و 503 و 99
 
 // اكتب الحل هنا
+let status_code=5000
 
+if ( (status_code >=200 && status_code <=299))
+    {console.log('success')}
+else if (status_code>=300 && status_code<=399){
+console.log('redirect');
+}
+else if (status_code>=400 && status_code<=499){
+console.log('client error')
+}
+else if (status_code>=500 && status_code<=599){
+    console.log('server error')
+}
+else(console.log('unknown status'));
 
 // ---------------------------------------------------------------------
 // تمرين 10: else if - سرعة الـ API
@@ -182,7 +218,17 @@ const isAdmin: boolean = false;
 // جرّبه على: 120 و 500 و 1999 و 2000 و 7000
 
 // اكتب الحل هنا
-
+const responsetime1=120;
+if(responsetime1<500){
+    console.log('fast')
+}
+else if (responsetime1>=500 && responsetime1<2000){
+    console.log('acceptable')
+}
+else if (responsetime1>=2000 && responsetime1<5000){
+    console.log('slow - "report it"')
+}
+else(console.log ('timeout'));
 
 // ---------------------------------------------------------------------
 // تمرين 11: لاقي الـ bug
