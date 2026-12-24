@@ -35,15 +35,38 @@ class TestUser {
         this.password = password;
         this.role = role;
     }
+
+    describe(): string{
+        return `${this.email} (${this.role})`;
+    }
+
+    isAdmin(): boolean {
+        return this.role === 'admin';
+    }
+
+    login(): void{
+        console.log('Go To /login');
+        console.log(`Fill email: ${this.email}`);
+        console.log(`Fill password: ********`);
+        console.log('Click Login Button');
+    }
 }
+
+
 
 const admin = new TestUser('admin@test.com','Admin@123', 'Admin');
 const editor = new TestUser('editor@test.com', 'Editor@123', 'Editor');
 
+
+
+console.log(admin.describe());
+console.log(editor.isAdmin());
+admin.login();
+
+
 console.log(admin.email);
 console.log(admin.password)
 console.log(editor.role);
-
 
 const guest = new TestUser('guest@test.com', 'Guest@123')
 console.log(guest.role)

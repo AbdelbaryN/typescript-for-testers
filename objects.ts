@@ -38,7 +38,7 @@ const order ={
 };
 
 console.log(order.customer.city);
-console.log(order.items[1]?.name);
+console.log(order.items[1].name);
 console.log(order.items.length);
 
 
@@ -49,3 +49,4 @@ type Product = {
 };
 
 const mouse: Product = {name: 'Mouse', price: 500, inStock: true};
+console.log(mouse)
