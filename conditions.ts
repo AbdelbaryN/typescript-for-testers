@@ -63,3 +63,15 @@ switch(env){
 console.log(baseUrl);
 
 
+/**
+ * const retries = process.env.CI: 2: 0;
+ * 
+ * 
+ * let retries: number;
+ * if(process.env.CI){
+ *      rettries = 2;
+ * }else{
+ *      retries = 0;
+ * }
+ * 
+ */
